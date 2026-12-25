@@ -1,0 +1,33 @@
+{
+  "mqtt": {
+    "host": "mqtt.north-server.lan",
+    "port": 1883,
+    "username": "mqtt",
+    "password": "CHANGE_ME",
+    "keep_alive": 300
+  },
+  "schedule": {
+    "check": "0 */6 * * *",
+    "check_on_start": true
+  },
+  "apps": [
+    { "name": "Bitwarden", "path": "/mnt/disks/nvme0/applications/bitwarden" },
+    { "name": "Cloud", "path": "/mnt/disks/nvme0/applications/cloud" },
+    { "name": "Drop", "path": "/mnt/disks/nvme0/applications/drop" },
+    { "name": "Filerun", "path": "/mnt/disks/nvme0/applications/filerun" },
+    { "name": "Gitea", "path": "/mnt/disks/nvme0/applications/gitea" },
+    { "name": "Home Assistant", "path": "/mnt/disks/nvme0/applications/homeassistant" },
+    { "name": "Immich", "path": "/mnt/disks/nvme0/applications/immich" },
+    { "name": "Kcal", "path": "/mnt/disks/nvme0/applications/kcal" },
+    { "name": "Matter", "path": "/mnt/disks/nvme0/applications/matter" },
+    { "name": "Mqtt", "path": "/mnt/disks/nvme0/applications/mqtt" },
+    { "name": "Nginx", "path": "/mnt/disks/nvme0/applications/nginx" },
+    { "name": "Plex", "path": "/mnt/disks/nvme0/applications/plex" },
+    { "name": "qBittorrent", "path": "/mnt/disks/nvme0/applications/qbittorrent" },
+    { "name": "Speedtest", "path": "/mnt/disks/nvme0/applications/speedtest" },
+    { "name": "Stream", "path": "/mnt/disks/nvme0/applications/stream" },
+    { "name": "Uptime", "path": "/mnt/disks/nvme0/applications/uptime" },
+    { "name": "VS Code", "path": "/mnt/disks/nvme0/applications/vscode" },
+    { "name": "Zigbee", "path": "/mnt/disks/nvme0/applications/zigbee" }
+  ]
+}
