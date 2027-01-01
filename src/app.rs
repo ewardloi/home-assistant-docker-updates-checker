@@ -12,6 +12,7 @@ use tokio::sync::Mutex;
 use crate::{
     config::{app_id, Config},
     docker::{self, Service},
+    netns,
     progress::Layers,
 };
 
@@ -360,6 +361,10 @@ impl App {
         self.set_progress(id, 95).await;
         let mut args = vec!["up", "-d", "--no-deps"];
         args.extend(todo.iter().map(String::as_str));
-        docker::Compose::start(dir, &args)?.finish().await
+        let before = netns::snapshot(dir).await?;
+        let up = docker::Compose::start(dir, &args)?.finish().await;
+        // Even a failed `up` may have recreated some of the containers
+        let network = netns::reattach(&before).await;
+        up.and(network)
     }
 }

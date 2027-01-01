@@ -4,6 +4,7 @@ Shows Docker Compose image updates in Home Assistant over MQTT, and installs the
 
 - One `update` entity per app in your config, listing the outdated services by digest
 - **Install** runs `docker compose pull` and `up -d --no-deps` for those services, with a progress bar
+- Containers that share the network of an updated one (`network_mode: service:x` or `container:x`) are reconnected, including those from other compose projects
 - **Check for updates** button for an immediate check
 - Checks on a cron schedule, and sleeps in between
 
@@ -81,6 +82,9 @@ Five cron fields in the server's local time: `minute hour day month weekday`.
 
 ## Notes
 
+- Reconnecting usually recreates the dependent from its compose files, so pending edits there are applied too. A restart is enough only if Docker kept the parent's name rather than its ID.
+- A dependent started by plain `docker run` usually cannot be reconnected; the log names it.
+- Stopped dependents are left alone.
 - A manual `docker compose pull && up -d` shows up in Home Assistant after the next check. Press **Check for updates** to see it at once.
 - While idle, the process wakes only for the MQTT ping. The schedule uses a Linux `timerfd`, so it follows clock changes and suspend without polling.
 - With `keep_alive: 0` there are no periodic wakeups at all. A silently lost connection (broker power cut, network failure) may then go unnoticed, and buttons stop working until the service is restarted.

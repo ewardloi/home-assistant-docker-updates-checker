@@ -1,6 +1,7 @@
 mod app;
 mod config;
 mod docker;
+mod netns;
 mod progress;
 mod schedule;
 

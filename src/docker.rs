@@ -14,7 +14,7 @@ pub struct Service {
     pub image_id: String,
 }
 
-async fn output(dir: Option<&Path>, args: &[&str], limit: u64) -> Result<String> {
+pub async fn output(dir: Option<&Path>, args: &[&str], limit: u64) -> Result<String> {
     let mut cmd = Command::new("docker");
     cmd.args(args).stdin(Stdio::null()).kill_on_drop(true);
     if let Some(dir) = dir {
